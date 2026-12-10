@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-urdu: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+    --font-hindi: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF8F4;
+    color: #17201C;
+  }
+
+  html[lang="ur"] body {
+    font-family: var(--font-urdu);
+    line-height: 2.15;
+  }
+
+  html[lang="hi"] body {
+    font-family: var(--font-hindi);
+    line-height: 1.75;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+html[lang="ur"] .font-display {
+  font-family: var(--font-urdu);
+  line-height: 1.95;
+}
+
+html[lang="hi"] .font-display {
+  font-family: var(--font-hindi);
+  line-height: 1.45;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+.font-hindi {
+  font-family: var(--font-hindi);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Islamic architectural lattice texture */
+.islamic-lattice-bg {
+  background-color: #043927;
+  background-image: radial-gradient(rgba(201, 154, 62, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(201, 154, 62, 0.08) 1px, #043927 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
